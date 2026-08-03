@@ -91,6 +91,18 @@
   animation: heroFadeUp 1.1s var(--ease-out) 0.55s both;
 }
 
+.btn--hero.specular-button:hover,
+.btn--hero.specular-button:focus-visible {
+  color: var(--color-gold-shine);
+  --sb-text-color: var(--color-gold-shine);
+}
+
+.btn--gold.specular-button:hover,
+.btn--gold.specular-button:focus-visible {
+  color: var(--color-gold-shine);
+  --sb-text-color: var(--color-gold-shine);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .specular-button:active {
     transform: none;
@@ -99,4 +111,20 @@
   .specular-button__fx {
     display: none;
   }
+
+  .specular-button[data-specular-ready]:not(.specular-button--fallback) {
+    box-shadow: inset 0 0 0 1px rgba(184, 145, 118, 0.55);
+  }
+}
+
+.specular-button--fallback {
+  box-shadow:
+    inset 0 0 0 1px rgba(190, 123, 68, 0.45),
+    0 8px 24px rgba(52, 52, 52, 0.12);
+}
+
+.btn--dark.specular-button--fallback {
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 145, 118, 0.55),
+    0 8px 24px rgba(52, 52, 52, 0.08);
 }

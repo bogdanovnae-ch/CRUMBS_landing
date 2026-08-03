@@ -1,4 +1,4 @@
-import { Renderer, Program, Mesh, Triangle, Color } from 'https://esm.sh/ogl@1.0.11';
+import { Renderer, Program, Mesh, Triangle, Color } from 'ogl';
 
 const PAD = 20;
 
@@ -79,34 +79,43 @@ const DEFAULTS = {
   autoAnimate: false
 };
 
+const GRADIENT_SHINE = {
+  lineColor: '#d29246',
+  baseColor: '#b89176'
+};
+
 const THEMES = {
   hero: {
     radius: 4,
     tint: '#343434',
-    tintOpacity: 0.42,
-    blur: 8,
+    tintOpacity: 0.35,
+    blur: 4,
     textColor: '#ffffff',
-    lineColor: '#e2b875',
-    baseColor: '#868686',
-    intensity: 1.15,
-    shineSize: 14,
-    shineFade: 32,
-    thickness: 1.2,
-    proximity: 300
+    lineColor: GRADIENT_SHINE.lineColor,
+    baseColor: GRADIENT_SHINE.baseColor,
+    intensity: 1.25,
+    shineSize: 16,
+    shineFade: 28,
+    thickness: 1.5,
+    proximity: 400,
+    autoAnimate: true,
+    speed: 0.25
   },
   gold: {
     radius: 4,
     tint: '#343434',
-    tintOpacity: 0.2,
-    blur: 6,
+    tintOpacity: 0.15,
+    blur: 2,
     textColor: '#ffffff',
-    lineColor: '#e2b875',
-    baseColor: '#b89176',
-    intensity: 1.1,
-    shineSize: 12,
-    shineFade: 34,
-    thickness: 1.1,
-    proximity: 280
+    lineColor: GRADIENT_SHINE.lineColor,
+    baseColor: GRADIENT_SHINE.baseColor,
+    intensity: 1.2,
+    shineSize: 14,
+    shineFade: 30,
+    thickness: 1.4,
+    proximity: 400,
+    autoAnimate: true,
+    speed: 0.25
   },
   dark: {
     radius: 4,
@@ -114,13 +123,15 @@ const THEMES = {
     tintOpacity: 0,
     blur: 0,
     textColor: '#343434',
-    lineColor: '#c36c1d',
-    baseColor: '#868686',
-    intensity: 1,
-    shineSize: 11,
-    shineFade: 36,
-    thickness: 1,
-    proximity: 240
+    lineColor: '#be7b44',
+    baseColor: '#b89176',
+    intensity: 1.3,
+    shineSize: 13,
+    shineFade: 32,
+    thickness: 1.3,
+    proximity: 400,
+    autoAnimate: true,
+    speed: 0.22
   }
 };
 
@@ -167,11 +178,20 @@ export function initSpecularButton(el, userOptions) {
     return null;
   }
 
+  let renderer;
+  try {
+    renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr: window.devicePixelRatio || 1 });
+  } catch (err) {
+    console.warn('SpecularButton: WebGL unavailable', err);
+    el.classList.add('specular-button--fallback');
+    el.dataset.specularInit = 'true';
+    return null;
+  }
+
   const propsRef = { current: Object.assign({}, options) };
   el.dataset.specularInit = 'true';
 
   const dpr = window.devicePixelRatio || 1;
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr });
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   gl.enable(gl.BLEND);

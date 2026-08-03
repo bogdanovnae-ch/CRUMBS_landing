@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build:specular": "npx esbuild js/specular-button.js --bundle --format=iife --outfile=js/specular-button.bundle.js --minify",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
