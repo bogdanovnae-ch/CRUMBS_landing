@@ -236,39 +236,53 @@ h1, h2, h3, p {
 }
 
 .btn--gold {
-  background: var(--gradient-gold);
-  color: var(--color-white);
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    var(--gradient-gold) border-box;
   border: 1px solid transparent;
+  color: var(--color-dark);
+}
+
+.section--dark .btn--gold {
+  color: var(--color-white);
+}
+
+.btn--hero {
+  margin-top: 8px;
+  background: rgba(52, 52, 52, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--color-white);
+  color: var(--color-white);
+}
+
+.btn--hero:hover,
+.btn--hero:focus-visible {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-dark);
 }
 
 .btn--gold:hover,
 .btn--gold:focus-visible {
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    var(--gradient-gold) border-box;
   color: var(--color-gold-mid);
 }
 
 .section--dark .btn--gold:hover,
-.section--dark .btn--gold:focus-visible,
-.hero .btn--gold:hover,
-.hero .btn--gold:focus-visible {
-  background:
-    linear-gradient(transparent, transparent) padding-box,
-    var(--gradient-gold) border-box;
+.section--dark .btn--gold:focus-visible {
   color: var(--color-gold-light);
 }
 
 .btn--dark {
-  background: var(--color-dark);
-  color: var(--color-white);
-  border-color: var(--color-dark);
+  background: transparent;
+  color: var(--color-dark);
+  border: 1px solid var(--color-dark);
 }
 
 .btn--dark:hover,
 .btn--dark:focus-visible {
-  background: transparent;
-  color: var(--color-dark);
+  background: var(--color-dark);
+  color: var(--color-white);
 }
 
 /* ---- Logo sprite (white + black in one image) ---- */
@@ -328,10 +342,6 @@ h1, h2, h3, p {
   line-height: 1.6;
   max-width: 400px;
   padding: 0 8px;
-}
-
-.hero .btn--gold {
-  margin-top: 8px;
 }
 
 /* ---- Sections ---- */
